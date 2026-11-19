@@ -150,6 +150,9 @@ Last updated: 2026-10-18
 - [ ] **Legal placeholders** in `app/terms/page.tsx` (a `[CONFIRM: legal entity name and form]` renders to visitors) and `app/privacy/page.tsx`.
 - [x] **`EMAIL_PROVIDER_ORDER` does nothing.** DELETED 2026-10-18 (cleanup pass, PR 2): the knob, its env var and the unused `lib/contactProviders/index.ts` waterfall are gone; the order stays hardcoded in `discoverContact` (audit M-23).
 - [x] **`npm run security` stops at step 1.** FIXED 2026-10-18 (cleanup pass, PR 2): the real cause was `((PASS++))` tripping `set -e` after the first PASS line; the audit step now compares against an accepted-advisory list instead of failing on the deferred Next/Tailwind findings, so all eight checks run. The `next@16` upgrade is still its own PR.
+- [x] Contact page names the founder — DONE 2026-11-19. The "Founder" block on
+      /contact now shows "Asher Dean Goldstein" linking to asherdeangoldstein.com
+      above the support address. Copy-only change; no other page touched.
 
 ## NEXT (makes the product real)
 - [x] Expert sourcing survives navigation — DONE 2026-09-06. Sourcing is now a

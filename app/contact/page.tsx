@@ -47,6 +47,16 @@ export default function ContactPage() {
               <p className="text-[10px] uppercase font-medium text-muted mb-2" style={{ letterSpacing: '0.18em' }}>
                 Founder
               </p>
+              <p className="text-[14px] text-ink mb-1" style={{ fontWeight: 400 }}>
+                <a
+                  href="https://asherdeangoldstein.com"
+                  target="_blank"
+                  rel="noopener"
+                  className="text-navy underline hover:no-underline"
+                >
+                  Asher Dean Goldstein
+                </a>
+              </p>
               <p className="font-display text-navy" style={{ fontSize: '1.25rem', fontWeight: 500 }}>
                 {SUPPORT_EMAIL}
               </p>
