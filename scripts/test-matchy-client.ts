@@ -116,7 +116,12 @@ check('no em dash anywhere in a formatted slot',
 
 section('viewerZoneLabel — the name printed next to the times');
 
-eq('an explicit zone is named, not the machine zone', viewerZoneLabel(NY), 'EDT');
+// viewerZoneLabel reads the clock, so New York answers "EDT" in summer and "EST"
+// in winter. Pinning "EDT" made this suite fail from November to March. Either
+// one proves the point of the check: the label comes from the zone that was
+// asked for, not from the machine's own (UTC in CI).
+check('an explicit zone is named, not the machine zone',
+  ['EDT', 'EST'].includes(viewerZoneLabel(NY)));
 eq('a zone with no abbreviation still gets a name',  viewerZoneLabel(TKO), 'GMT+9');
 check('an unknown zone falls back to the zone itself, never empty',
   viewerZoneLabel('Mars/Olympus_Mons') === 'Mars/Olympus_Mons');
