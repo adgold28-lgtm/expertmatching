@@ -46,6 +46,10 @@ const PUBLIC_PATHS = new Set([
   // The favicon (app/icon.svg). Left off, a signed-out visitor's request for
   // it was redirected to /login, so public pages and search results had no icon.
   '/icon.svg',
+  // The founder's headshot on /about (public/, lib/siteIdentity.ts). Exact
+  // paths rather than a prefix, so nothing else in public/ becomes public.
+  '/asher-goldstein-headshot.jpg',
+  '/asher-goldstein-headshot-480.webp',
 ]);
 
 // Path prefixes that bypass auth (public pages — no session required).

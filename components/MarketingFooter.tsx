@@ -6,7 +6,7 @@ import { FOUNDER, SOLAR_SCREENER_URL } from '../lib/siteIdentity';
 // app/pricing/page.tsx with two different link sets — see COPY_AUDIT 11.1.
 //
 // The second row names the founder and links their profiles and other project
-// (lib/siteIdentity.ts), so every public page reaches the About page and a
+// (lib/siteIdentity.ts; the founder's personal site is on the About page only), so every public page reaches the About page and a
 // crawler can tie the site to the person behind it.
 
 const GOLD = '#C6A75E';
@@ -66,14 +66,6 @@ export default function MarketingFooter({ activePath }: MarketingFooterProps = {
             {FOUNDER.name}
           </Link>
         </span>
-        <a
-          href={FOUNDER.website}
-          target="_blank"
-          rel="me noopener"
-          className="hover:text-cream/60 transition-colors"
-        >
-          Website
-        </a>
         {FOUNDER.links.map(({ href, label }) => (
           <a
             key={href}

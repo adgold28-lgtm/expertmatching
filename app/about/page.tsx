@@ -26,6 +26,12 @@ export const metadata: Metadata = {
     url: '/about',
     siteName: 'ExpertMatch',
     type: 'profile',
+    images: [{
+      url:    FOUNDER.headshot.jpg,
+      width:  FOUNDER.headshot.size,
+      height: FOUNDER.headshot.size,
+      alt:    `${FOUNDER.name}, founder of ExpertMatch`,
+    }],
   },
 };
 
@@ -49,6 +55,20 @@ export default function AboutPage() {
 
       {/* ── Hero ── */}
       <section style={{ background: NAVY }} className="py-16 px-6 text-center">
+        {/* A plain <img> on purpose: next/image is switched off (next.config.js),
+            and a crawler indexes a real img element with its alt text. */}
+        <picture>
+          <source type="image/webp" srcSet={FOUNDER.headshot.webp} />
+          <img
+            src={FOUNDER.headshot.jpg}
+            alt={`${FOUNDER.name}, founder of ExpertMatch`}
+            width={FOUNDER.headshot.size}
+            height={FOUNDER.headshot.size}
+            decoding="async"
+            className="mx-auto mb-6 rounded-full object-cover"
+            style={{ width: '112px', height: '112px', border: `1px solid ${GOLD}66` }}
+          />
+        </picture>
         <p className="text-[10px] uppercase font-medium mb-4" style={{ color: GOLD, letterSpacing: '0.22em' }}>
           About
         </p>

@@ -19,18 +19,32 @@ export const SITE_URL: string = (
 /** The founder's other project. Linked from the About page and the footer. */
 export const SOLAR_SCREENER_URL = 'https://solarscreener.net';
 
+// Profile URLs match the ones on the founder's own site (confirmed by the
+// founder 2026-12-01), so all three sites point at identical profiles.
 export const FOUNDER = {
   name:      'Asher Goldstein',
+  /** The full name the founder's own site uses; search engines treat it as the same person. */
+  fullName:  'Asher Dean Goldstein',
   jobTitle:  'Founder',
   aboutPath: '/about',
-  /** The founder's own site: the home of their bio, writing and photographs. */
+  /**
+   * The founder's own site. Linked from the About page and named in the
+   * structured data, and deliberately NOT in the site-wide footer (founder
+   * decision 2026-12-01: keep the product at arm's length from it).
+   */
   website:   'https://asherdeangoldstein.com',
+  /** Served from /public; both paths are in middleware.ts PUBLIC_PATHS. */
+  headshot:  { jpg: '/asher-goldstein-headshot.jpg', webp: '/asher-goldstein-headshot-480.webp', size: 800 },
   links: [
-    { label: 'LinkedIn', href: 'https://linkedin.com/in/asherdeangoldstein' },
-    { label: 'Substack', href: 'https://substack.com/@ashergoldstein' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/asherdgoldstein/' },
+    { label: 'Substack', href: 'https://asherdeangoldstein.substack.com/' },
+    { label: 'X',        href: 'https://x.com/asherdeangold' },
     { label: 'GitHub',   href: 'https://github.com/adgold28-lgtm' },
   ],
 } as const;
+
+/** The company's public business-registry listing (ExpertMatch LLC, Arkansas). */
+const BUSINESS_LISTING_URL = 'https://www.bizapedia.com/ar/expertmatch-llc.html';
 
 /** Every public, indexable page. app/sitemap.ts lists exactly these. */
 export const PUBLIC_PAGES = [
@@ -43,29 +57,38 @@ export const PUBLIC_PAGES = [
   '/privacy',
 ] as const;
 
-const PERSON_ID       = `${SITE_URL}${FOUNDER.aboutPath}#asher-goldstein`;
+// The same @id the founder's own site gives its Person node, so a crawler
+// merges what the three sites say into one entity instead of three.
+const PERSON_ID       = `${FOUNDER.website}/#person`;
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
-// schema.org nodes. The Person's `url` is the About page, the page that is
-// actually about them; `sameAs` lists the profiles and the About page of the
-// personal site and the other project, so a crawler can tie all of them to one
-// person.
+// schema.org nodes. The Person's `url` is the founder's own site; `sameAs`
+// lists the profiles and the two About pages, so a crawler can tie all of them
+// to one person.
 const personNode = {
-  '@type':  'Person',
-  '@id':    PERSON_ID,
-  name:     FOUNDER.name,
-  url:      `${SITE_URL}${FOUNDER.aboutPath}`,
-  jobTitle: FOUNDER.jobTitle,
-  worksFor: { '@id': ORGANIZATION_ID },
-  sameAs:   [FOUNDER.website, ...FOUNDER.links.map(l => l.href), `${SOLAR_SCREENER_URL}/about`],
+  '@type':       'Person',
+  '@id':         PERSON_ID,
+  name:          FOUNDER.name,
+  alternateName: FOUNDER.fullName,
+  url:           `${FOUNDER.website}/`,
+  image:         `${SITE_URL}${FOUNDER.headshot.jpg}`,
+  jobTitle:      FOUNDER.jobTitle,
+  worksFor:      { '@id': ORGANIZATION_ID },
+  sameAs: [
+    ...FOUNDER.links.map(l => l.href),
+    `${SITE_URL}${FOUNDER.aboutPath}`,
+    `${SOLAR_SCREENER_URL}/about`,
+  ],
 };
 
 const organizationNode = {
-  '@type':  'Organization',
-  '@id':    ORGANIZATION_ID,
-  name:     'ExpertMatch',
-  url:      SITE_URL,
-  founder:  { '@id': PERSON_ID },
+  '@type':   'Organization',
+  '@id':     ORGANIZATION_ID,
+  name:      'ExpertMatch',
+  legalName: 'ExpertMatch LLC',
+  url:       SITE_URL,
+  founder:   { '@id': PERSON_ID },
+  sameAs:    [BUSINESS_LISTING_URL],
 };
 
 /** Landing page: the company, its founder, and the site. */
