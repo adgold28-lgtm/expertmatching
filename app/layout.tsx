@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Spectral, Libre_Franklin } from 'next/font/google';
 import './globals.css';
+import { SITE_URL } from '../lib/siteIdentity';
 
 const spectral = Spectral({
   subsets: ['latin'],
@@ -23,7 +24,8 @@ const libreFranklin = Libre_Franklin({
 // spreads. app/icon.svg is the favicon Next serves for every route; the icons
 // entry below points at that same file so the tag is present even when a client
 // ignores the file-based convention. Still missing: an OG image.
-const SITE_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://expertmatch.fit';
+// Canonical tags are NOT set here: a canonical in the root layout would be
+// inherited by every route, so each public page sets its own `alternates`.
 const SITE_TITLE = "ExpertMatch — Talk to the operators who've done it";
 const SITE_DESCRIPTION =
   'Find the right industry expert and be on a call with them this week. We handle outreach, scheduling, and billing.';

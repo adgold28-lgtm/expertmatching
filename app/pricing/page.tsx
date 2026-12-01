@@ -8,6 +8,7 @@ import { TIER_PRICING } from '../../lib/seniorityClassifier';
 export const metadata: Metadata = {
   title: 'Pricing — ExpertMatch',
   description: 'Per-seat monthly pricing with volume tiers. Calls billed by the minute after a 15-minute minimum. No contracts.',
+  alternates: { canonical: '/pricing' },
 };
 
 const GOLD = '#C6A75E';

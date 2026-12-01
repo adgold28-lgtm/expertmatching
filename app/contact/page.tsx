@@ -14,6 +14,7 @@ import { SUPPORT_EMAIL } from '../../lib/contactInfo';
 export const metadata: Metadata = {
   title: 'Contact — ExpertMatch',
   description: 'How to reach ExpertMatch: one email address, one postal address, and where to request access.',
+  alternates: { canonical: '/contact' },
 };
 
 const GOLD = '#C6A75E';

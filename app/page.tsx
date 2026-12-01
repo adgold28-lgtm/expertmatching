@@ -3,10 +3,16 @@ import Link from 'next/link';
 import NavBar from '../components/NavBar';
 import MarketingFooter from '../components/MarketingFooter';
 import { SEAT_TIERS, formatUsdFromCents } from '../lib/pricing';
+import Script from 'next/script';
+import { FOUNDER, HOME_JSON_LD } from '../lib/siteIdentity';
 
 export const metadata: Metadata = {
-  title: 'ExpertMatch — Expert Calls, Sourced and Billed in Hours.',
+  // The founder's name rides at the END of the title: a search engine indexes
+  // the whole tag, while a results page cuts it off before the name, so a buyer
+  // still reads the product line first.
+  title: `ExpertMatch — Expert Calls, Sourced and Billed in Hours | ${FOUNDER.name}`,
   description: 'ExpertMatch replaces traditional expert networks for PE firms, family offices, consulting firms, and law firms. We source the expert, run the outreach, book the call, and bill it — no account managers, no research fees.',
+  alternates: { canonical: '/' },
 };
 
 const GOLD = '#C6A75E';
@@ -18,6 +24,10 @@ const NAVY = '#0B1F3B';
 export default function LandingPage() {
   return (
     <div className="min-h-screen flex flex-col font-body" style={{ background: '#F7F9FC' }}>
+      {/* Structured data: the company, its founder and the site (lib/siteIdentity.ts). */}
+      <Script id="ld-home" type="application/ld+json">
+        {JSON.stringify(HOME_JSON_LD)}
+      </Script>
       <NavBar />
 
       {/* ── Hero ── */}

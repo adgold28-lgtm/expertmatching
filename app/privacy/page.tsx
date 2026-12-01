@@ -32,6 +32,7 @@ export const metadata: Metadata = {
   title: 'Privacy Policy — ExpertMatch',
   description:
     'What ExpertMatch collects about clients and experts, the companies we share it with, how long we keep it, and how to opt out or ask for your data.',
+  alternates: { canonical: '/privacy' },
 };
 
 const GOLD = '#C6A75E';

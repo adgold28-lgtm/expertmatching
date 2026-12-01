@@ -4,8 +4,8 @@ import SignOutButton from './SignOutButton';
 
 // -----------------------------------------------------------------------------
 // Marketing-site header (server component)
-// Rendered at the top of the public pages (app/page.tsx, /pricing, /terms,
-// /privacy, /contact). Reads the Supabase session to switch the CTA between
+// Rendered at the top of the public pages (app/page.tsx, /pricing, /about,
+// /terms, /privacy, /contact). Reads the Supabase session to switch the CTA between
 // "Sign In" and "Open ExpertMatch" and to greet the user by first name; never
 // throws if auth lookup fails (falls back to signed-out state). Carries no
 // PII beyond the session's own email/first name, both already visible to the
@@ -16,7 +16,7 @@ const GOLD = '#C6A75E';
 const NAVY = '#0B1F3B';
 
 interface NavBarProps {
-  activePath?: 'pricing';
+  activePath?: 'pricing' | 'about';
 }
 
 function displayName(email: string): string {
@@ -62,6 +62,20 @@ export default async function NavBar({ activePath }: NavBarProps = {}) {
             }}
           >
             Pricing
+          </Link>
+          {/* A phone-width header has room for the wordmark, Pricing and the
+              sign-in button and nothing more, so About shows from sm up; the
+              footer links it at every width. */}
+          <Link
+            href="/about"
+            className="hidden sm:inline text-[11px] uppercase transition-colors"
+            style={{
+              letterSpacing: '0.14em',
+              color: activePath === 'about' ? GOLD : 'rgba(255,255,255,0.6)',
+              fontWeight: activePath === 'about' ? 500 : 400,
+            }}
+          >
+            About
           </Link>
           {sessionEmail ? (
             <div className="flex items-center gap-4">

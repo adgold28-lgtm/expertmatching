@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   title: 'Terms of Service — ExpertMatch',
   description:
     'The terms that govern your ExpertMatch account: per-seat subscription, per-call billing, expert engagement rules, and platform conduct.',
+  alternates: { canonical: '/terms' },
 };
 
 const GOLD = '#C6A75E';

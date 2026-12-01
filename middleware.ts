@@ -38,6 +38,14 @@ const PUBLIC_PATHS = new Set([
   '/terms',
   '/privacy',
   '/contact',
+  '/about',
+  // Crawler files (app/sitemap.ts, app/robots.ts). Static, no user data; left
+  // off this list an anonymous crawler is redirected to /login instead.
+  '/sitemap.xml',
+  '/robots.txt',
+  // The favicon (app/icon.svg). Left off, a signed-out visitor's request for
+  // it was redirected to /login, so public pages and search results had no icon.
+  '/icon.svg',
 ]);
 
 // Path prefixes that bypass auth (public pages — no session required).

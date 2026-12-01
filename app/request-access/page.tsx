@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: 'Request Access — ExpertMatch',
   description:
     'ExpertMatch is invite only. Tell us about your team and what you are researching, and we will follow up within one business day.',
+  alternates: { canonical: '/request-access' },
 };
 
 export default function RequestAccessPage() {
