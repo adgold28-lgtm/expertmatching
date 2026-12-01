@@ -61,10 +61,8 @@ interface BlockingFinding {
   hint:        string;
 }
 
-export async function POST(
-  request: NextRequest,
-  { params }: { params: { id: string } },
-) {
+export async function POST(request: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const authErr = await routeAuthGuard(request);
   if (authErr) return authErr;
 

@@ -28,8 +28,9 @@ const EXPERT_ID_RE = /^[a-zA-Z0-9\-_]+$/;
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { projectId: string; expertId: string } },
+  props: { params: Promise<{ projectId: string; expertId: string }> }
 ): Promise<NextResponse> {
+  const params = await props.params;
   const guard = await guardMutatingRequest(request);
   if ('error' in guard) return guard.error as NextResponse;
 

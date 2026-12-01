@@ -42,8 +42,9 @@ const EXPERT_ID_RE = /^[a-zA-Z0-9\-_]+$/;
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { projectId: string; expertId: string } },
+  props: { params: Promise<{ projectId: string; expertId: string }> }
 ) {
+  const params = await props.params;
   // 1. Auth
   const authErr = await routeAuthGuard(request);
   if (authErr) return authErr;

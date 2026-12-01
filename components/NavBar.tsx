@@ -30,7 +30,7 @@ export default async function NavBar({ activePath }: NavBarProps = {}) {
   let sessionEmail: string | null = null;
   let sessionFirstName: string | null = null;
   try {
-    const supabase = createClient();
+    const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
     if (user?.email) {
       sessionEmail = user.email;

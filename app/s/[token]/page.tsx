@@ -25,10 +25,11 @@ import ScreeningForm from '../../../components/ScreeningForm';
 export const dynamic = 'force-dynamic';
 
 interface Props {
-  params: { token: string };
+  params: Promise<{ token: string }>;
 }
 
-export default function ScreeningPage({ params }: Props) {
+export default async function ScreeningPage(props: Props) {
+  const params = await props.params;
   const rawToken = decodeURIComponent(params.token);
   const verified = verifyScreeningToken(rawToken);
 

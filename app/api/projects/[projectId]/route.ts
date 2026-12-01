@@ -172,10 +172,8 @@ function validateMatchySettings(
   return { patch, touched };
 }
 
-export async function GET(
-  request: NextRequest,
-  { params }: { params: { projectId: string } },
-) {
+export async function GET(request: NextRequest, props: { params: Promise<{ projectId: string }> }) {
+  const params = await props.params;
   const err = await guardReadRequest(request);
   if (err) return err;
 
@@ -217,10 +215,8 @@ export async function GET(
   }
 }
 
-export async function PUT(
-  request: NextRequest,
-  { params }: { params: { projectId: string } },
-) {
+export async function PUT(request: NextRequest, props: { params: Promise<{ projectId: string }> }) {
+  const params = await props.params;
   const guard = await guardMutatingRequest(request);
   if ('error' in guard) return guard.error;
   const { body } = guard;
@@ -396,10 +392,8 @@ export async function PUT(
 
 export { PUT as PATCH };
 
-export async function DELETE(
-  request: NextRequest,
-  { params }: { params: { projectId: string } },
-) {
+export async function DELETE(request: NextRequest, props: { params: Promise<{ projectId: string }> }) {
+  const params = await props.params;
   const err = await guardReadRequest(request);
   if (err) return err;
 

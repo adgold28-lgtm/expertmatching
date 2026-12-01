@@ -118,10 +118,8 @@ async function resolveToken(rawToken: string): Promise<Resolved> {
 
 // ─── GET ──────────────────────────────────────────────────────────────────────
 
-export async function GET(
-  request: NextRequest,
-  { params }: { params: { token: string } },
-): Promise<NextResponse> {
+export async function GET(request: NextRequest, props: { params: Promise<{ token: string }> }): Promise<NextResponse> {
+  const params = await props.params;
   const rawToken = decodeURIComponent(params.token);
 
   const resolved = await resolveToken(rawToken);
@@ -143,10 +141,8 @@ export async function GET(
 
 // ─── POST ─────────────────────────────────────────────────────────────────────
 
-export async function POST(
-  request: NextRequest,
-  { params }: { params: { token: string } },
-): Promise<NextResponse> {
+export async function POST(request: NextRequest, props: { params: Promise<{ token: string }> }): Promise<NextResponse> {
+  const params = await props.params;
   if (!request.headers.get('content-type')?.includes('application/json')) {
     return NextResponse.json({ error: 'content_type_required' }, { status: 415 });
   }

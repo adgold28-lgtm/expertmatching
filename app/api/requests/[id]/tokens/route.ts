@@ -65,10 +65,8 @@ function baseUrl(): string {
   ).replace(/\/+$/, '');
 }
 
-export async function POST(
-  request: NextRequest,
-  { params }: { params: { id: string } },
-) {
+export async function POST(request: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const adminErr = await adminGuard(request);
   if (adminErr) return adminErr;
 

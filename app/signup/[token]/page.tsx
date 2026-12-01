@@ -11,6 +11,7 @@
 
 import { redirect } from 'next/navigation';
 
-export default function SignupPage({ params }: { params: { token: string } }) {
+export default async function SignupPage(props: { params: Promise<{ token: string }> }) {
+  const params = await props.params;
   redirect(`/auth/set-password?token=${encodeURIComponent(params.token ?? '')}`);
 }

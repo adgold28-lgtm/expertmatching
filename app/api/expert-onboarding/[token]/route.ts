@@ -44,10 +44,8 @@ function rlKeyForToken(token: string): string {
 
 // ─── Handler ──────────────────────────────────────────────────────────────────
 
-export async function GET(
-  request: NextRequest,
-  { params }: { params: { token: string } },
-): Promise<NextResponse> {
+export async function GET(request: NextRequest, props: { params: Promise<{ token: string }> }): Promise<NextResponse> {
+  const params = await props.params;
   const { token } = params;
 
   if (!token) {

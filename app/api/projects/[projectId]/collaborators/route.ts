@@ -41,10 +41,8 @@ function isValidEmail(email: string): boolean {
 // POST /api/projects/[projectId]/collaborators
 // Body: { email: string }
 // Only the project owner (or admin) can add collaborators.
-export async function POST(
-  request: NextRequest,
-  { params }: { params: { projectId: string } },
-) {
+export async function POST(request: NextRequest, props: { params: Promise<{ projectId: string }> }) {
+  const params = await props.params;
   const guard = await guardMutatingRequest(request);
   if ('error' in guard) return guard.error;
   const { body } = guard;
@@ -108,10 +106,8 @@ export async function POST(
 // DELETE /api/projects/[projectId]/collaborators
 // Body: { email: string }
 // Only the project owner (or admin) can remove collaborators.
-export async function DELETE(
-  request: NextRequest,
-  { params }: { params: { projectId: string } },
-) {
+export async function DELETE(request: NextRequest, props: { params: Promise<{ projectId: string }> }) {
+  const params = await props.params;
   const guard = await guardMutatingRequest(request);
   if ('error' in guard) return guard.error;
   const { body } = guard;

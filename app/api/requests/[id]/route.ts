@@ -40,10 +40,8 @@ const NOT_FOUND = { error: 'not_found' } as const;
 
 // ─── GET ──────────────────────────────────────────────────────────────────────
 
-export async function GET(
-  request: NextRequest,
-  { params }: { params: { id: string } },
-) {
+export async function GET(request: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const authErr = await routeAuthGuard(request);
   if (authErr) return authErr;
 
@@ -68,10 +66,8 @@ export async function GET(
 
 // ─── PATCH ────────────────────────────────────────────────────────────────────
 
-export async function PATCH(
-  request: NextRequest,
-  { params }: { params: { id: string } },
-) {
+export async function PATCH(request: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const authErr = await routeAuthGuard(request);
   if (authErr) return authErr;
 

@@ -73,10 +73,8 @@ async function withinWriteLimit(email: string): Promise<boolean> {
   }
 }
 
-export async function DELETE(
-  request: NextRequest,
-  { params }: { params: { id: string } },
-): Promise<Response> {
+export async function DELETE(request: NextRequest, props: { params: Promise<{ id: string }> }): Promise<Response> {
+  const params = await props.params;
   const authError = await routeAuthGuard(request);
   if (authError) return authError;
 
@@ -97,7 +95,7 @@ export async function DELETE(
     return Response.json({ error: 'forbidden', message: DNC_COPY.championNote }, { status: 403 });
   }
 
-  if (!await withinWriteLimit(user.email)) {
+  if (!(await withinWriteLimit(user.email))) {
     return Response.json(
       { error: 'rate_limited', message: 'That is a lot of changes at once. Try again in an hour.' },
       { status: 429 },

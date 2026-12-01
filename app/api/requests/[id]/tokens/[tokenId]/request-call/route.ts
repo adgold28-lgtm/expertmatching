@@ -45,8 +45,9 @@ const NOT_FOUND = { error: 'not_found' } as const;
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { id: string; tokenId: string } },
+  props: { params: Promise<{ id: string; tokenId: string }> }
 ) {
+  const params = await props.params;
   const authErr = await routeAuthGuard(request);
   if (authErr) return authErr;
 

@@ -57,8 +57,9 @@ function feeForViewer(
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { projectId: string; expertId: string } },
+  props: { params: Promise<{ projectId: string; expertId: string }> }
 ): Promise<NextResponse> {
+  const params = await props.params;
   const guard = await guardReadRequest(request);
   if (guard) return guard as NextResponse;
 
@@ -97,8 +98,9 @@ export async function GET(
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { projectId: string; expertId: string } },
+  props: { params: Promise<{ projectId: string; expertId: string }> }
 ): Promise<NextResponse> {
+  const params = await props.params;
   const authErr = await routeAuthGuard(request);
   if (authErr) return authErr as NextResponse;
 

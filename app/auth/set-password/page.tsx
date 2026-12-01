@@ -35,11 +35,12 @@ function ErrorPage({
   );
 }
 
-export default async function SetPasswordPage({
-  searchParams,
-}: {
-  searchParams: { token?: string; th?: string };
-}) {
+export default async function SetPasswordPage(
+  props: {
+    searchParams: Promise<{ token?: string; th?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const rawToken    = searchParams.token ?? '';
   const hashedToken = searchParams.th    ?? '';
 

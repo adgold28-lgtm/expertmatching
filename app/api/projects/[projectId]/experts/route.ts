@@ -38,10 +38,8 @@ const VALID_STATUSES = new Set<ExpertStatus>(EXPERT_STATUSES);
  */
 const CLIENT_ADDABLE_STATUSES = new Set<ExpertStatus>(['discovered', 'shortlisted']);
 
-export async function POST(
-  request: NextRequest,
-  { params }: { params: { projectId: string } },
-) {
+export async function POST(request: NextRequest, props: { params: Promise<{ projectId: string }> }) {
+  const params = await props.params;
   const guard = await guardMutatingRequest(request);
   if ('error' in guard) return guard.error;
   const { body } = guard;

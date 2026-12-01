@@ -81,10 +81,8 @@ async function loadSignals(projectId: string): Promise<{ events: StatsEvent[]; r
   };
 }
 
-export async function GET(
-  request: NextRequest,
-  { params }: { params: { projectId: string } },
-) {
+export async function GET(request: NextRequest, props: { params: Promise<{ projectId: string }> }) {
+  const params = await props.params;
   const authError = await routeAuthGuard(request);
   if (authError) return authError;
 

@@ -19,11 +19,13 @@ import SchedulePicker from '../../../components/SchedulePicker';
 export const dynamic = 'force-dynamic';
 
 interface Props {
-  params:       { token: string };
-  searchParams: { connected?: string; error?: string };
+  params: Promise<{ token: string }>;
+  searchParams: Promise<{ connected?: string; error?: string }>;
 }
 
-export default function SchedulePage({ params, searchParams }: Props) {
+export default async function SchedulePage(props: Props) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const rawToken = decodeURIComponent(params.token);
   const verified = verifyAvailabilityToken(rawToken);
 

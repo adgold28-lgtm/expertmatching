@@ -74,10 +74,8 @@ async function withinRateLimit(email: string): Promise<boolean> {
 // (getProjectForUser, 404 on inaccessible), and any project MEMBER may generate
 // a guide — this is a read of material the viewer already has, not an action on
 // the expert, so no owner check.
-export async function POST(
-  request: NextRequest,
-  { params }: { params: { projectId: string } },
-) {
+export async function POST(request: NextRequest, props: { params: Promise<{ projectId: string }> }) {
+  const params = await props.params;
   // Auth (defence in depth on top of middleware, so a disabled or pending
   // session is refused here too), then the shared mutating guard — the same
   // pairing propose-times and rate-decision use.
@@ -97,7 +95,7 @@ export async function POST(
     if (!expertId) return Response.json({ error: 'expertId is required' }, { status: 400 });
 
     const { email, role } = await getSessionUser(request);
-    if (!await withinRateLimit(email)) {
+    if (!(await withinRateLimit(email))) {
       return Response.json(
         { error: 'rate_limited', message: 'You have generated a lot of guides. Try again in an hour.' },
         { status: 429 },

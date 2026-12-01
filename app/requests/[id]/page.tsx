@@ -28,7 +28,7 @@
 //
 // Every state is drawn: loading, missing, failed-with-retry, draft, approved.
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, use } from 'react';
 import Link from 'next/link';
 import RequestsShell, { ShellSkeleton, ShellError } from '../../../components/requests/RequestsShell';
 import ScreeningSetEditor from '../../../components/requests/ScreeningSetEditor';
@@ -125,7 +125,8 @@ function ApprovedScreeningSet({ request }: { request: ScreeningRequestView }) {
 
 // ─── The page ─────────────────────────────────────────────────────────────────
 
-export default function RequestDetailPage({ params }: { params: { id: string } }) {
+export default function RequestDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = use(props.params);
   const [state,   setState]   = useState<LoadState>('loading');
   const [request, setRequest] = useState<ScreeningRequestView | null>(null);
 

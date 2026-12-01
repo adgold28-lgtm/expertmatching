@@ -46,10 +46,8 @@ export const maxDuration = 60;
 // app/api/schedule/[token] does.
 const _rlStore = (() => { try { return createRateLimiterStore(); } catch { return null; } })();
 
-export async function POST(
-  request: NextRequest,
-  { params }: { params: { id: string } },
-) {
+export async function POST(request: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const authErr = await routeAuthGuard(request);
   if (authErr) return authErr;
 

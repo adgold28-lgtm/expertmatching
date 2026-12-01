@@ -71,8 +71,9 @@ const WHY_THEM_REQUIRED_MESSAGE = 'Matchy could not write the personal line for 
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { projectId: string; expertId: string } },
+  props: { params: Promise<{ projectId: string; expertId: string }> }
 ): Promise<NextResponse> {
+  const params = await props.params;
   const guard = await guardMutatingRequest(request);
   if ('error' in guard) return guard.error as NextResponse;
 

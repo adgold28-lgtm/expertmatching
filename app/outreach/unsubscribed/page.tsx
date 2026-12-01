@@ -22,9 +22,8 @@ const COPY: Record<string, { heading: string; detail: string }> = {
   },
 };
 
-export default function OutreachUnsubscribedPage(
-  { searchParams }: { searchParams: { status?: string } },
-) {
+export default async function OutreachUnsubscribedPage(props: { searchParams: Promise<{ status?: string }> }) {
+  const searchParams = await props.searchParams;
   const key     = searchParams.status === 'invalid' || searchParams.status === 'error'
     ? searchParams.status
     : 'ok';

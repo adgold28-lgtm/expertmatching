@@ -73,8 +73,9 @@ function badIds(projectId: string, expertId: string): NextResponse | null {
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { projectId: string; expertId: string } },
+  props: { params: Promise<{ projectId: string; expertId: string }> }
 ): Promise<NextResponse> {
+  const params = await props.params;
   const guard = await guardReadRequest(request);
   if (guard) return guard as NextResponse;
 
@@ -112,8 +113,9 @@ export async function GET(
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { projectId: string; expertId: string } },
+  props: { params: Promise<{ projectId: string; expertId: string }> }
 ): Promise<NextResponse> {
+  const params = await props.params;
   const guard = await guardMutatingRequest(request);
   if ('error' in guard) return guard.error as NextResponse;
 

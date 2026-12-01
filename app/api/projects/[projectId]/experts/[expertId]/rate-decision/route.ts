@@ -83,8 +83,9 @@ type RateAction = 'accept' | 'counter';
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { projectId: string; expertId: string } },
+  props: { params: Promise<{ projectId: string; expertId: string }> }
 ): Promise<NextResponse> {
+  const params = await props.params;
   // 1. Auth (defence in depth on top of middleware) and the mutating guard.
   const authErr = await routeAuthGuard(request);
   if (authErr) return authErr as NextResponse;

@@ -1,10 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Enables instrumentation.ts's register() hook (Next 14 requires this flag;
-  // the hook itself runs lib/validateEnv.ts at server boot — see that file).
-  experimental: {
-    instrumentationHook: true,
-  },
+  // instrumentation.ts's register() hook runs lib/validateEnv.ts at server boot
+  // (see that file). It needs no flag from Next 15 on.
 
   // Nothing in the app uses next/image, so the /_next/image optimizer endpoint
   // is attack surface with no job: with `unoptimized` set the server answers

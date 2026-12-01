@@ -11,7 +11,7 @@
 // times. Only what happened and what to do next.
 
 interface Props {
-  searchParams: { error?: string };
+  searchParams: Promise<{ error?: string }>;
 }
 
 const MESSAGES: Record<string, { title: string; body: string }> = {
@@ -62,7 +62,8 @@ const CONNECTED = {
   body:  'Thanks. Open the link in your email to pick a time, and I will only offer times you are free for.',
 };
 
-export default function ScheduleConnectedPage({ searchParams }: Props) {
+export default async function ScheduleConnectedPage(props: Props) {
+  const searchParams = await props.searchParams;
   const reason  = typeof searchParams.error === 'string'
     ? searchParams.error.replace(/[^a-z_]/gi, '').slice(0, 40)
     : '';

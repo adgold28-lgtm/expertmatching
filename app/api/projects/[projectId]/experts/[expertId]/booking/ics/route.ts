@@ -33,8 +33,9 @@ const EXPERT_ID_RE = /^[a-zA-Z0-9\-_]+$/;
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { projectId: string; expertId: string } },
+  props: { params: Promise<{ projectId: string; expertId: string }> }
 ): Promise<NextResponse> {
+  const params = await props.params;
   const guard = await guardReadRequest(request);
   if (guard) return guard as NextResponse;
 

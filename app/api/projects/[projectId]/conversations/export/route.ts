@@ -59,10 +59,8 @@ async function withinExportLimit(userEmail: string): Promise<boolean> {
 
 // ─── GET ──────────────────────────────────────────────────────────────────────
 
-export async function GET(
-  request: NextRequest,
-  { params }: { params: { projectId: string } },
-): Promise<NextResponse> {
+export async function GET(request: NextRequest, props: { params: Promise<{ projectId: string }> }): Promise<NextResponse> {
+  const params = await props.params;
   const guard = await guardReadRequest(request);
   if (guard) return guard as NextResponse;
 

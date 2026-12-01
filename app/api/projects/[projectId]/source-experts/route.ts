@@ -30,10 +30,8 @@ import {
 
 const ID_RE = /^[a-f0-9]{24}$/;
 
-export async function POST(
-  request: NextRequest,
-  { params }: { params: { projectId: string } },
-) {
+export async function POST(request: NextRequest, props: { params: Promise<{ projectId: string }> }) {
+  const params = await props.params;
   // 1. Auth
   const authErr = await routeAuthGuard(request);
   if (authErr) return authErr;

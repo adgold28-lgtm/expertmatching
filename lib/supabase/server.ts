@@ -28,8 +28,9 @@ function getRequiredEnv(name: string): string {
   return value;
 }
 
-export function createClient() {
-  const cookieStore = cookies();
+// Async because next/headers `cookies()` returns a promise from Next 15 on.
+export async function createClient() {
+  const cookieStore = await cookies();
 
   return createServerClient(
     getRequiredEnv('NEXT_PUBLIC_SUPABASE_URL'),

@@ -44,25 +44,19 @@ cd "$ROOT"
 header "1. Dependency vulnerabilities (npm audit)"
 
 # Advisories the founder accepted on 2026-10-18 (decision D6, recorded in
-# TASK_QUEUE.md): every one of them clears only with a breaking major upgrade
-# (Next 15.5 / Tailwind 4), scheduled this month as its own PR. A high or
-# critical advisory that is NOT in this list fails the scan. When the upgrade
-# lands and `npm audit` stops reporting an id, delete it here.
+# TASK_QUEUE.md). A high or critical advisory that is NOT in this list fails
+# the scan.
+#
+# 2026-12-01: the Next 15.5 upgrade landed and cleared eleven of the thirteen
+# ids that were listed here (every `next` advisory, and braces under
+# tailwindcss); they are deleted. The two that remain are in the copy of postcss
+# that Next 15.5 pins for itself (8.4.31). They clear only with Next 16. The
+# review-by date below has passed: keeping these two listed needs a fresh
+# decision from the founder (see TASK_QUEUE.md), not a new date written here.
 # Review by 2026-11-30: if any id is still listed then, the upgrade slipped.
 ACCEPTED_ADVISORIES=(
-  GHSA-vfj7-8cjw-p6xm   # braces (under tailwindcss 3): stack exhaustion on nested patterns
   GHSA-6g55-p6wh-862q   # postcss (under next): sourceMappingURL arbitrary file read
   GHSA-r28c-9q8g-f849   # postcss (under next): sourceMappingURL path traversal
-  GHSA-h25m-26qc-wcjf   # next: RSC request deserialization DoS
-  GHSA-q4gf-8mx6-v5v3   # next: Server Components DoS
-  GHSA-8h8q-6873-q5fj   # next: Server Components DoS
-  GHSA-c4j6-fc7j-m34r   # next: SSRF via WebSocket upgrades
-  GHSA-36qx-fr4f-26g5   # next: middleware bypass in Pages Router i18n (not used here)
-  GHSA-m99w-x7hq-7vfj   # next: Server Actions DoS
-  GHSA-89xv-2m56-2m9x   # next: SSRF in Server Actions on custom servers (not used here)
-  GHSA-p9j2-gv94-2wf4   # next: SSRF in rewrites (no rewrites configured)
-  GHSA-p293-qw3h-jr36   # next: RCE on Windows-hosted servers (Vercel runs Linux)
-  GHSA-2xp9-vwfh-vxw4   # next: RCE in the image optimizer (images.unoptimized is set)
 )
 
 AUDIT_JSON=$(npm audit --json 2>/dev/null || true)
@@ -112,7 +106,7 @@ else
       const m = JSON.parse(require("fs").readFileSync(0, "utf8")).metadata.vulnerabilities;
       console.log(`${m.total} finding(s): ${m.critical} critical, ${m.high} high, ${m.moderate} moderate, ${m.low} low`);
     ')
-    pass "No new HIGH/CRITICAL advisories ($ACCEPTED_SEEN accepted pending the Next 15.5 / Tailwind 4 upgrade; $TOTALS)"
+    pass "No new HIGH/CRITICAL advisories ($ACCEPTED_SEEN accepted, clearing only with Next 16; $TOTALS)"
   fi
 fi
 

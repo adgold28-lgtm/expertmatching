@@ -111,8 +111,9 @@ const VALID_EMAIL_PROVIDERS = new Set(['hunter', 'snov', 'none']);
 
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { projectId: string; expertId: string } },
+  props: { params: Promise<{ projectId: string; expertId: string }> }
 ) {
+  const params = await props.params;
   const guard = await guardMutatingRequest(request);
   if ('error' in guard) return guard.error;
   const { body } = guard;
@@ -416,8 +417,9 @@ export { PUT as PATCH };
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { projectId: string; expertId: string } },
+  props: { params: Promise<{ projectId: string; expertId: string }> }
 ) {
+  const params = await props.params;
   // A removal is a mutation, so it takes the mutating guard, not the read one.
   const guard = await guardMutatingRequest(request);
   if ('error' in guard) return guard.error;

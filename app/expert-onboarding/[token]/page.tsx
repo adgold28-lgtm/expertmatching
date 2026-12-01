@@ -23,10 +23,11 @@ const TOKEN_RE = /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
 const MAX_TOKEN_LENGTH = 512;
 
 interface Props {
-  params: { token: string };
+  params: Promise<{ token: string }>;
 }
 
-export default function ExpertOnboardingPage({ params }: Props) {
+export default async function ExpertOnboardingPage(props: Props) {
+  const params = await props.params;
   const { token } = params;
 
   if (!token || token.length > MAX_TOKEN_LENGTH || !TOKEN_RE.test(token)) {

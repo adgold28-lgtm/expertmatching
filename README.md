@@ -33,7 +33,7 @@ have candidates answer them before any call is booked.
 
 ## Stack
 
-- Next.js 14 (App Router, TypeScript, Tailwind), hosted on Vercel
+- Next.js 15.5 (App Router, React 19, TypeScript, Tailwind 3), hosted on Vercel
 - Supabase: Auth and the source-of-truth Postgres, with RLS
 - Upstash Redis (rate limits, caches, short-lived tokens) and QStash
   (background jobs: outreach sequences, server-side sourcing)
