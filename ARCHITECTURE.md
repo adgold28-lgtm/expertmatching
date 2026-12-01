@@ -309,7 +309,6 @@ One sentence per first-party file. Generated files (`lib/supabase/database.types
 │   ├── e2e-matchy.ts  : Live end-to-end test of Matchy Phase 1/2 against a running app, using throwaway users.
 │   ├── e2e-trial.ts  : A trial tester's whole journey over HTTP with throwaway accounts; links are minted in-process, so no email is sent.
 │   ├── fix-admin-org-domain.ts  : One-off migration of the platform-admin organization off a public email domain; dry run by default.
-│   ├── font-mocks.js  : Offline Google Fonts CSS stub consumed by the build:local script.
 │   ├── opsGuard.ts  : requireSafeTarget: prints every host a destructive script resolved and refuses a non-local one without ALLOW_PROD=1.
 │   ├── rls-verify.sh  : Builds a throwaway DB, applies shim + all migrations twice, runs the RLS assertion suite.
 │   ├── security-scan.sh  : Local security scan: npm audit, tsc, secret grep, XSS sinks, undocumented env vars.
@@ -873,4 +872,4 @@ Coverage by system (from the scripts' imports):
 - **Background work:** Upstash QStash delivers HTTP callbacks to `/api/jobs/source-experts`, `/api/jobs/contact-discovery` and `/api/jobs/send-nudge`; each verifies the QStash signature. Two Vercel Cron entries in `vercel.json` call `/api/jobs/schedule-nudges` (05:00 UTC) and `/api/jobs/reconcile` (06:00 UTC) with `CRON_SECRET`.
 - **Inbound webhooks:** Stripe (`/api/webhooks/stripe`), Zoom (`/api/webhooks/zoom`) and Resend inbound email (`/api/inbound-email`), each signature-verified and exempted from session auth in `middleware.ts`. Each also has a colocated non-route module holding its pure logic (`handlers.ts`, `meetingEnd.ts`, `inboundGuards.ts`), because a Next 14 route module may export nothing but its HTTP handlers and the tests need those functions.
 - **Caches and rate limits:** Upstash Redis; every use fails open, so a Redis outage degrades cost controls, not availability.
-- **Local build:** `npm run build:local` (Google Fonts mocked) in a clean export; `npm run build` needs network access to Google Fonts.
+- **Local build:** `npm run build:local` in a clean export. Fonts are bundled in app/fonts (app/fonts.ts), so neither it nor `npm run build` needs network access.

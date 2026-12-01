@@ -28,7 +28,7 @@ Brief → Matches → Conversations (see docs/MATCHY_SPEC.md):
 - Every feature needs loading states, error states, and mobile responsiveness
 - Prefer proven libraries over custom implementations for auth, payments, scheduling
 - No hardcoded secrets — use env vars with clear names
-- Run `npm run build:local` before every commit (real `next build` with Google Fonts mocked; tsc alone is not enough)
+- Run `npm run build:local` before every commit (the real `next build`; fonts are bundled in app/fonts, so it needs no network; tsc alone is not enough)
 - No console.log left in production code
 - No `any` types in TypeScript unless truly unavoidable
 - Follow existing file structure and naming conventions exactly

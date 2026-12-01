@@ -71,7 +71,7 @@ live in .env.local (gitignored) or the Vercel dashboard.
 | `npm run dev` | Development server on port 3000 |
 | `npm run typecheck` | `tsc --noEmit` over the app (scripts/ has its own tsconfig) |
 | `npm run test:offline` | Every offline suite: scripts/test-*.ts plus the two check-*.ts invariants. No network, database or secrets needed |
-| `npm run build:local` | The real `next build` with Google Fonts mocked (scripts/font-mocks.js), so it works offline. Run before every commit; tsc alone is not enough |
+| `npm run build:local` | The real `next build`. Fonts are bundled in app/fonts, so it works offline. Run before every commit; tsc alone is not enough |
 | `npm run security` | scripts/security-scan.sh: npm audit against an accepted-advisory list, tsc, hardcoded secrets, insecure fallbacks, XSS sinks, console.log, `any`, undocumented env vars |
 
 One suite at a time: `npx tsx scripts/test-pricing.ts`. Four suites need a

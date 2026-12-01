@@ -3,8 +3,8 @@
 # main. Typecheck, the offline test suites, the real production build and the
 # security scan, in that order, so the cheapest check fails first.
 #
-# Needs no secrets. The build mocks Google Fonts (scripts/font-mocks.js via
-# build:local), every offline suite stubs its own network and database, and the
+# Needs no secrets. The build reads its fonts from app/fonts (nothing is
+# fetched), every offline suite stubs its own network and database, and the
 # security scan's npm audit only reads the public registry. The four suites that
 # need a running app or live Redis are skipped by scripts/test-offline.sh.
 name: CI
@@ -43,7 +43,7 @@ jobs:
       - name: Offline test suites
         run: npm run test:offline
 
-      - name: Production build (Google Fonts mocked)
+      - name: Production build
         run: npm run build:local
 
       - name: Security scan

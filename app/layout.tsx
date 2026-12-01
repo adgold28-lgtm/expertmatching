@@ -1,22 +1,7 @@
 import type { Metadata } from 'next';
-import { Spectral, Libre_Franklin } from 'next/font/google';
 import './globals.css';
+import { fontVariables } from './fonts';
 import { SITE_URL } from '../lib/siteIdentity';
-
-const spectral = Spectral({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
-  style: ['normal', 'italic'],
-  variable: '--font-spectral',
-  display: 'swap',
-});
-
-const libreFranklin = Libre_Franklin({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
-  variable: '--font-libre-franklin',
-  display: 'swap',
-});
 
 // COPY_AUDIT 1.1 / 1.2 / 11.8. metadataBase resolves any relative metadata URL,
 // and the openGraph/twitter blocks give every page a real link card when the URL
@@ -53,13 +38,13 @@ export const metadata: Metadata = {
 
 // -----------------------------------------------------------------------------
 // RootLayout — wraps every route in the app (App Router root layout).
-// Loads the two Google fonts as CSS variables (consumed by tailwind.config.js
-// fontFamily.display/body) and sets the site-wide <head> metadata above.
+// Loads the two typefaces from app/fonts.ts as CSS variables (joined in
+// globals.css, consumed by tailwind.config.js fontFamily.display/body) and sets the site-wide <head> metadata above.
 // Renders no providers/nav/chrome of its own — those live in nested layouts.
 // -----------------------------------------------------------------------------
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${spectral.variable} ${libreFranklin.variable}`}>
+    <html lang="en" className={fontVariables}>
       <body className="font-body antialiased">{children}</body>
     </html>
   );

@@ -17,6 +17,10 @@
 html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Each typeface is bundled as two files per style (app/fonts.ts): "latin" and
+     "latin-ext". These join the halves into the one variable the app uses. */
+  --font-spectral: var(--font-spectral-latin), var(--font-spectral-latin-ext);
+  --font-libre-franklin: var(--font-libre-franklin-latin), var(--font-libre-franklin-latin-ext);
 }
 
 body {
